@@ -248,7 +248,7 @@
 
   <script>
     const CONFIG = {
-      SCRIPT_URL: 'https://script.google.com/u/0/home/projects/1FqvGUMwMgu2E0dqheJBpltqNmUQqxG9rguyQHUoqYXbjSTGfGl9REErm/edit',
+      SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbw8jVB5D5tHsjKySHFRPsQkTw9ROc2jj46S8cEU1TQysmaMvzQEqM7E6mgrd1Gd38G-/exec',
       DATES: [
         '02.01.2027',
         '03.01.2027',
@@ -296,10 +296,6 @@
     async function loadResults() {
       const tbody = document.getElementById('results-body');
       const bestBox = document.getElementById('best-date-box');
-      if (CONFIG.SCRIPT_URL.includes('https://script.google.com/u/0/home/projects/1FqvGUMwMgu2E0dqheJBpltqNmUQqxG9rguyQHUoqYXbjSTGfGl9REErm/edit')) {
-        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">https://script.google.com/u/0/home/projects/1FqvGUMwMgu2E0dqheJBpltqNmUQqxG9rguyQHUoqYXbjSTGfGl9REErm/edit.</td></tr>';
-        return;
-      }
       try {
         const res = await fetch(CONFIG.SCRIPT_URL);
         const json = await res.json();
@@ -332,7 +328,7 @@
           </tr>
         `).join('');
       } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="4" style="color:#b83b3b;">Не удалось загрузить таблицу. Проверьте доступ веб-приложения («Все»).</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="color:#b83b3b;">Не удалось загрузить таблицу. Проверьте доступ веб-приложения («Все») и лист «Ответы».</td></tr>';
       }
     }
 
