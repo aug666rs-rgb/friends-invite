@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Встреча старых друзей</title>
+  <style>
+    :root {
+      --bg: #fdf8f3;
+      --card: #ffffff;
+      --text: #2a2421;
+      --muted: #6e635d;
+      --accent: #d96b43;
+      --accent-hover: #c25731;
+      --chip-bg: #f4ece4;
+      --border: #e8ddd3;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #ffe8d6, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: var(--chip-bg);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(42, 36, 33, 0.05);
+      margin-bottom: 20px;
+    }
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 8px;
+    }
+    label.section-label {
+      display: block;
+      font-weight: 600;
+      margin: 18px 0 8px;
+      font-size: 15px;
+    }
+    .label-row label.section-label {
+      margin: 0;
+    }
+    label.section-label:first-child { margin-top: 0; }
+    .mini-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .mini-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .mini-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fffcfa;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .chip span {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--text);
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .chip input:checked + span {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 500;
+    }
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button[type="submit"]:hover { background: var(--accent-hover); }
+    button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
+    .status {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: #2f7d4d;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; }
+    .best-date {
+      background: #fff3eb;
+      border: 1px solid #f5cdb6;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">✨ Пора увидеться</div>
+      <h1>Встреча старых друзей</h1>
+      <p>Отметь один или несколько подходящих дней и мест — таблица обновится сразу.</p>
+    </div>
+
+    <div class="card">
+      <form id="rsvp-form">
+        <label class="section-label" for="name">Твоё имя (или ник)</label>
+        <input type="text" id="name" placeholder="Например, Саша" required />
+
+        <div class="label-row">
+          <label class="section-label" for="dates-container">Когда удобно? (можно несколько дней)</label>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn" id="select-all-dates">Все дни</button>
+            <button type="button" class="mini-btn" id="clear-dates">Сбросить</button>
+          </div>
+        </div>
+        <div class="chips" id="dates-container"></div>
+
+        <div class="label-row">
+          <label class="section-label" for="formats-container">Где / в каком формате? (можно несколько)</label>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn" id="select-all-formats">Все места</button>
+            <button type="button" class="mini-btn" id="clear-formats">Сбросить</button>
+          </div>
+        </div>
+        <div class="chips" id="formats-container"></div>
+
+        <label class="section-label" for="comment">Комментарий / +1 / пожелания</label>
+        <textarea id="comment" placeholder="Опоздаю на полчаса, хочу в тихое место, буду с +1..."></textarea>
+
+        <button type="submit" id="submit-btn">Сохранить ответ</button>
+        <div class="status" id="status-msg"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <label class="section-label" style="margin-top:0;">Кто уже отметился</label>
+      <div id="best-date-box" class="best-date" style="display:none;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Имя</th>
+              <th>Даты</th>
+              <th>Место / формат</th>
+              <th>Комментарий</th>
+            </tr>
+          </thead>
+          <tbody id="results-body">
+            <tr><td colspan="4" style="color:var(--muted);">Загружаем ответы...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      SCRIPT_URL: 'ВАШ_URL_APPS_SCRIPT',
+      DATES: [
+        '02.01.2027',
+        '03.01.2027',
+        '04.01.2027',
+        '05.01.2027',
+        '06.01.2027',
+        '07.01.2027',
+        '08.01.2027',
+        '09.01.2027'
+      ],
+      FORMATS: [
+        'Бар / кафе',
+        'Настолки / дома',
+        'Прогулка',
+        'Онлайн-созвон'
+      ]
+    };
+
+    function renderChips(containerId, items, name) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = items.map(item => `
+        <label class="chip">
+          <input type="checkbox" name="${name}" value="${item}" />
+          <span>${item}</span>
+        </label>
+      `).join('');
+    }
+
+    document.getElementById('select-all-dates').addEventListener('click', () => {
+      document.querySelectorAll('input[name="dates"]').forEach(cb => { cb.checked = true; });
+    });
+
+    document.getElementById('clear-dates').addEventListener('click', () => {
+      document.querySelectorAll('input[name="dates"]').forEach(cb => { cb.checked = false; });
+    });
+
+    document.getElementById('select-all-formats').addEventListener('click', () => {
+      document.querySelectorAll('input[name="format"]').forEach(cb => { cb.checked = true; });
+    });
+
+    document.getElementById('clear-formats').addEventListener('click', () => {
+      document.querySelectorAll('input[name="format"]').forEach(cb => { cb.checked = false; });
+    });
+
+    async function loadResults() {
+      const tbody = document.getElementById('results-body');
+      const bestBox = document.getElementById('best-date-box');
+      if (CONFIG.SCRIPT_URL.includes('ВАШ_URL')) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Укажите ваш SCRIPT_URL в коде, чтобы загрузить ответы.</td></tr>';
+        return;
+      }
+      try {
+        const res = await fetch(CONFIG.SCRIPT_URL);
+        const json = await res.json();
+        const rows = (json.data || []).reverse();
+
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Пока никто не отметился — будь первым!</td></tr>';
+          bestBox.style.display = 'none';
+          return;
+        }
+
+        const counts = {};
+        rows.forEach(r => {
+          String(r.dates || '').split(',').map(s => s.trim()).filter(Boolean).forEach(d => {
+            counts[d] = (counts[d] || 0) + 1;
+          });
+        });
+        const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+        if (top) {
+          bestBox.style.display = 'block';
+          bestBox.innerHTML = `🔥 Лидирует день: <strong>${escapeHtml(top[0])}</strong> (${top[1]} чел.)`;
+        }
+
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td>${escapeHtml(r.dates)}</td>
+            <td>${escapeHtml(r.format)}</td>
+            <td>${escapeHtml(r.comment)}</td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:#b83b3b;">Не удалось загрузить таблицу. Проверьте доступ веб-приложения («Все»).</td></tr>';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+      }[m]));
+    }
+
+    document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const status = document.getElementById('status-msg');
+      const name = document.getElementById('name').value.trim();
+      const dates = [...document.querySelectorAll('input[name="dates"]:checked')].map(i => i.value);
+      const format = [...document.querySelectorAll('input[name="format"]:checked')].map(i => i.value);
+      const comment = document.getElementById('comment').value.trim();
+
+      if (!dates.length) {
+        status.style.color = '#b83b3b';
+        status.textContent = 'Отметь хотя бы один удобный день.';
+        return;
+      }
+
+      if (!format.length) {
+        status.style.color = '#b83b3b';
+        status.textContent = 'Выбери хотя бы одно место или формат.';
+        return;
+      }
+
+      btn.disabled = true;
+      status.style.color = 'var(--muted)';
+      status.textContent = 'Отправляем...';
+
+      try {
+        await fetch(CONFIG.SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name, dates, format, comment })
+        });
+        status.style.color = '#2f7d4d';
+        status.textContent = 'Готово! Твой ответ записан.';
+        e.target.reset();
+        setTimeout(loadResults, 900);
+      } catch (err) {
+        status.style.color = '#b83b3b';
+        status.textContent = 'Ошибка отправки. Попробуй ещё раз.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    renderChips('dates-container', CONFIG.DATES, 'dates');
+    renderChips('formats-container', CONFIG.FORMATS, 'format');
+    loadResults();
+  </script>
+</body>
+</html>
