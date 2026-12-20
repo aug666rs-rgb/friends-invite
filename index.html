@@ -248,7 +248,7 @@
 
   <script>
     const CONFIG = {
-      SCRIPT_URL: 'ВАШ_URL_APPS_SCRIPT',
+      SCRIPT_URL: 'https://script.google.com/u/0/home/projects/1FqvGUMwMgu2E0dqheJBpltqNmUQqxG9rguyQHUoqYXbjSTGfGl9REErm/edit',
       DATES: [
         '02.01.2027',
         '03.01.2027',
@@ -296,8 +296,8 @@
     async function loadResults() {
       const tbody = document.getElementById('results-body');
       const bestBox = document.getElementById('best-date-box');
-      if (CONFIG.SCRIPT_URL.includes('ВАШ_URL')) {
-        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Укажите ваш SCRIPT_URL в коде, чтобы загрузить ответы.</td></tr>';
+      if (CONFIG.SCRIPT_URL.includes('https://script.google.com/u/0/home/projects/1FqvGUMwMgu2E0dqheJBpltqNmUQqxG9rguyQHUoqYXbjSTGfGl9REErm/edit')) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">https://script.google.com/u/0/home/projects/1FqvGUMwMgu2E0dqheJBpltqNmUQqxG9rguyQHUoqYXbjSTGfGl9REErm/edit.</td></tr>';
         return;
       }
       try {
